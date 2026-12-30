@@ -752,6 +752,520 @@ window.QUIZ_BANKS.ae = {
         { prompt: "RAID 6", answerIndex: 3 }
       ],
       explanation: "RAID 0 = striping; RAID 1 = mirroring; RAID 5 = parità singola distribuita; RAID 6 = doppia parità distribuita."
+    },
+
+    // =========================================================================
+    // CROCETTE DA PROVE D'ESAME UFFICIALI (52–85) — da Prove d'esame/
+    // =========================================================================
+    {
+      id: 52,
+      section: "mcq",
+      topic: "Introduzione e Modelli",
+      type: "mcq",
+      question: "Che cosa è un modello nello studio dei sistemi digitali?",
+      options: [
+        "È un'astrazione della realtà che descrive solo i dettagli di interesse",
+        "È una copia fisica in scala ridotta del circuito integrato",
+        "È esclusivamente lo schema elettrico a livello di transistor",
+        "È un programma che esegue benchmark sintetici"
+      ],
+      correctIndex: 0,
+      explanation: "Un modello astrae dalla complessità reale conservando solo i dettagli rilevanti al livello di analisi scelto."
+    },
+    {
+      id: 53,
+      section: "mcq",
+      topic: "Introduzione e Modelli",
+      type: "mcq",
+      question: "Che cosa è la descrizione comportamentale di un sistema?",
+      options: [
+        "È la descrizione funzionale come corrispondenza tra le uscite e gli ingressi del sistema",
+        "È l'elenco dei componenti logici elementari e delle loro connessioni",
+        "È la disposizione fisica sul silicio dei transistor",
+        "È la misura del consumo energetico del calcolatore"
+      ],
+      correctIndex: 0,
+      explanation: "La descrizione comportamentale (funzionale) specifica il legame ingresso-uscita indipendentemente dalla struttura interna."
+    },
+    {
+      id: 54,
+      section: "mcq",
+      topic: "Segnali e Sistemi",
+      type: "mcq",
+      question: "Che differenza c'è tra un segnale analogico e uno digitale?",
+      options: [
+        "Il primo può assumere un numero infinito di valori nell'intervallo di definizione, il secondo un numero finito",
+        "Il primo è sempre discreto nel tempo, il secondo è sempre continuo",
+        "Il segnale digitale assume solo valori negativi",
+        "Non c'è differenza matematica, cambia solo il tipo di cavo"
+      ],
+      correctIndex: 0,
+      explanation: "Un segnale analogico varia con continuità su infiniti valori; un segnale digitale assume un insieme discreto e finito di livelli."
+    },
+    {
+      id: 55,
+      section: "mcq",
+      topic: "Introduzione e Sistemi",
+      type: "mcq",
+      question: "La capacità di un calcolatore di mantenere un adeguato livello di prestazioni e di servizio a fronte di cambiamenti delle normali operazioni di lavoro e di eventuali guasti si dice:",
+      options: [
+        "resilienza",
+        "località",
+        "ortogonalità",
+        "scalabilità debole"
+      ],
+      correctIndex: 0,
+      explanation: "La resilienza è la capacità del sistema di assorbire variazioni di carico o guasti mantenendo un livello di servizio adeguato."
+    },
+    {
+      id: 56,
+      section: "mcq",
+      topic: "Introduzione e Sistemi",
+      type: "mcq",
+      question: "I sistemi general-purpose sono:",
+      options: [
+        "sistemi digitali la cui funzione è specializzata dal software",
+        "sistemi cablati per svolgere una sola funzione fissa",
+        "sinonimo di sistemi embedded",
+        "calcolatori privi di memoria centrale"
+      ],
+      correctIndex: 0,
+      explanation: "A differenza dei sistemi embedded (uso specifico), i sistemi general-purpose cambiano funzione in base al software caricato."
+    },
+    {
+      id: 57,
+      section: "mcq",
+      topic: "Introduzione e ISA",
+      type: "mcq",
+      question: "Il termine «architettura di un calcolatore» fu definito storicamente:",
+      options: [
+        "dall'IBM per la famiglia S/360 negli anni '60",
+        "da Intel con il microprocessore 8086 nel 1978",
+        "da Alan Turing nel 1936",
+        "dal progetto RISC-V nel 2010"
+      ],
+      correctIndex: 0,
+      explanation: "IBM introdusse il concetto di architettura con la famiglia System/360 (1964) per separare l'ISA dall'implementazione hardware."
+    },
+    {
+      id: 58,
+      section: "mcq",
+      topic: "Reti Logiche",
+      type: "mcq",
+      question: "Con «rete logica» si intende:",
+      options: [
+        "un livello di astrazione nello studio dei sistemi digitali che fornisce una descrizione a livello di componenti logici elementari indipendentemente dalla tecnologia con cui il sistema viene realizzato",
+        "una rete di calcolatori collegati via Ethernet",
+        "esclusivamente un circuito sequenziale sincronizzato da clock",
+        "la mappatura fisica dei transistor su wafer di silicio"
+      ],
+      correctIndex: 0,
+      explanation: "Il livello delle reti logiche modella porte logiche e flip-flop astraendo dalla tecnologia elettronica sottostante."
+    },
+    {
+      id: 59,
+      section: "mcq",
+      topic: "Reti Logiche e Boole",
+      type: "mcq",
+      question: "Le funzioni logiche di una sola variabile indipendente sono:",
+      options: [
+        "quattro: massa (0), buffer (filo), not e Vcc (1)",
+        "due: buffer e not",
+        "sedici: tutti i gate elementari",
+        "otto: tutte le combinazioni di 3 bit"
+      ],
+      correctIndex: 0,
+      explanation: "Per n = 1 variabile esistono 2^(2^1) = 4 funzioni: costante 0 (massa), identità (buffer), negazione (not) e costante 1 (Vcc)."
+    },
+    {
+      id: 60,
+      section: "mcq",
+      topic: "Reti Logiche e Boole",
+      type: "mcq",
+      question: "Quante sono le funzioni logiche di 2 variabili indipendenti?",
+      options: [
+        "2^4, cioè 16",
+        "2^2, cioè 4",
+        "2^3, cioè 8",
+        "2^8, cioè 256"
+      ],
+      correctIndex: 0,
+      explanation: "Con n variabili la tabella di verità ha 2^n righe, quindi esistono 2^(2^n) funzioni distinte: per n = 2 sono 2^4 = 16."
+    },
+    {
+      id: 61,
+      section: "mcq",
+      topic: "Reti Logiche e Boole",
+      type: "mcq",
+      question: "Una funzione logica si dice non completamente specificata se:",
+      options: [
+        "le uscite hanno condizioni di indifferenza (don't care)",
+        "ha meno di tre variabili di ingresso",
+        "non ammette alcuna forma canonica SP",
+        "le sue uscite valgono sempre 0"
+      ],
+      correctIndex: 0,
+      explanation: "In una funzione non completamente specificata, per alcune configurazioni di ingresso il valore di uscita è indifferente (don't care)."
+    },
+    {
+      id: 62,
+      section: "mcq",
+      topic: "Algebra di Boole",
+      type: "mcq",
+      question: "Quale delle seguenti identità rappresenta la proprietà del consenso nell'algebra di Boole?",
+      options: [
+        "(X + Y) · (X' + Z) · (Y + Z) = (X + Y) · (X' + Z)",
+        "X · Y + X' · Y = Y",
+        "X + 1 = 1",
+        "(X + Y)' = X' · Y'"
+      ],
+      correctIndex: 0,
+      explanation: "Il consenso elimina il termine ridondante (Y + Z) nella forma PS (o YZ nella forma duale SP: XY + X'Z + YZ = XY + X'Z)."
+    },
+    {
+      id: 63,
+      section: "mcq",
+      topic: "Reti Combinatorie",
+      type: "mcq",
+      question: "Un mintermine di una funzione di n variabili è:",
+      options: [
+        "il prodotto logico di n letterali ognuno dei quali compare in forma vera o complementata, ma mai in entrambe",
+        "la somma logica di tutti i letterali dove la funzione vale 0",
+        "un qualsiasi sottoinsieme di 2 variabili",
+        "una porta XOR a n ingressi"
+      ],
+      correctIndex: 0,
+      explanation: "Un mintermine è un prodotto (AND) contenente tutte le n variabili, ciascuna vera (se vale 1) o negata (se vale 0)."
+    },
+    {
+      id: 64,
+      section: "mcq",
+      topic: "Reti Combinatorie",
+      type: "mcq",
+      question: "Una funzione combinatoria di n ingressi sintetizzata in forma canonica PS (Prodotto di Somme) contiene al più:",
+      options: [
+        "n gate NOT, 2^n gate OR a n ingressi e 1 gate AND al più a 2^n ingressi",
+        "n gate NOT, 2^n gate AND a n ingressi e 1 gate OR al più a 2^n ingressi",
+        "2^n gate NOT e n gate OR",
+        "solo porte XOR senza inverter"
+      ],
+      correctIndex: 0,
+      explanation: "La forma canonica PS moltiplica (1 AND) fino a 2^n maxtermini (OR a n ingressi), usando al più n NOT per negare gli ingressi."
+    },
+    {
+      id: 65,
+      section: "mcq",
+      topic: "Reti Combinatorie",
+      type: "mcq",
+      question: "Che cos'è un multiplexer?",
+      options: [
+        "Una rete logica combinatoria con 2^n ingressi di tipo dato, n segnali di controllo e 1 uscita: il dato corrispondente alla configurazione dei segnali di controllo viene posto in uscita",
+        "Una rete con 1 ingresso dato e 2^n uscite",
+        "Una rete sequenziale che somma due bit con riporto",
+        "Un registro a scorrimento sincronizzato dal clock"
+      ],
+      correctIndex: 0,
+      explanation: "Il MUX seleziona uno tra 2^n ingressi tramite n bit di selezione e lo inoltra all'unica uscita."
+    },
+    {
+      id: 66,
+      section: "mcq",
+      topic: "Reti Combinatorie",
+      type: "mcq",
+      question: "Che cos'è un full-adder?",
+      options: [
+        "Una rete logica combinatoria con tre ingressi (due bit e il riporto entrante) e due uscite S (somma) e R (riporto uscente)",
+        "Una rete logica combinatoria con due ingressi e due uscite S e R",
+        "Una rete sequenziale che moltiplica due parole a 32 bit",
+        "Un comparatore di uguaglianza tra due byte"
+      ],
+      correctIndex: 0,
+      explanation: "L'half-adder ha 2 ingressi (A, B); il full-adder ha 3 ingressi (A, B, C_in) e produce somma S e riporto uscente C_out."
+    },
+    {
+      id: 67,
+      section: "mcq",
+      topic: "Reti Sequenziali e FSM",
+      type: "mcq",
+      question: "Nelle reti sequenziali asincrone:",
+      options: [
+        "le variazioni delle configurazioni di ingresso modificano lo stato interno e le uscite in qualsiasi momento",
+        "lo stato interno cambia solo sul fronte di salita del clock",
+        "le uscite non dipendono mai dagli stati precedenti",
+        "non esistono elementi di memoria"
+      ],
+      correctIndex: 0,
+      explanation: "Senza un segnale di clock sincronizzatore, le reti asincrone reagiscono immediatamente alle variazioni degli ingressi."
+    },
+    {
+      id: 68,
+      section: "mcq",
+      topic: "CPU e ISA",
+      type: "mcq",
+      question: "Quali aspetti architetturali NON sono gestiti a livello di ISA?",
+      options: [
+        "L'organizzazione delle cache",
+        "Il repertorio e la codifica delle istruzioni",
+        "I registri visibili al programmatore",
+        "I tipi di dato e i modi di indirizzamento"
+      ],
+      correctIndex: 0,
+      explanation: "L'ISA definisce il contratto software-hardware (istruzioni, registri, dati); le cache appartengono alla microarchitettura interna."
+    },
+    {
+      id: 69,
+      section: "mcq",
+      topic: "CPU e Registri",
+      type: "mcq",
+      question: "I registri della CPU che contengono l'indirizzo della prossima istruzione e l'istruzione corrente sono rispettivamente:",
+      options: [
+        "PC (Program Counter) e IR (Instruction Register)",
+        "IR e SP (Stack Pointer)",
+        "MAR e MDR",
+        "SEPC e SCAUSE"
+      ],
+      correctIndex: 0,
+      explanation: "Il PC punta alla prossima istruzione da prelevare in memoria; l'IR mantiene l'istruzione attualmente in decodifica/esecuzione."
+    },
+    {
+      id: 70,
+      section: "mcq",
+      topic: "CPU e Fetch",
+      type: "mcq",
+      question: "Se dopo la fase di fetch il Program Counter viene incrementato di n, qual è il motivo?",
+      options: [
+        "n è il numero di byte occupati dall'istruzione appena prelevata",
+        "n è il numero di cicli di clock necessari per eseguirla",
+        "n è il numero di registri usati dall'istruzione",
+        "n è la profondità della pipeline"
+      ],
+      correctIndex: 0,
+      explanation: "Con memoria indirizzata al byte, il PC avanza della lunghezza in byte dell'istruzione (es. +4 in RISC-V)."
+    },
+    {
+      id: 71,
+      section: "mcq",
+      topic: "CPU e Controllo",
+      type: "mcq",
+      question: "Cosa significa, nella CPU, che l'unità di controllo è micro-programmata?",
+      options: [
+        "Che è realizzata come un micro-sequenziatore in cui tramite un micro-program counter e una memoria (ROM) sono sequenzializzate tutte le micro-operazioni necessarie per eseguire un'istruzione",
+        "Che è realizzata esclusivamente da una rete combinatoria cablata senza memoria",
+        "Che esegue programmi utente scritti in C direttamente in hardware",
+        "Che non necessita di segnale di clock"
+      ],
+      correctIndex: 0,
+      explanation: "A differenza del controllo cablato (hardwired), il controllo micro-programmato memorizza le sequenze di segnali di controllo in una memoria interna di microcodice."
+    },
+    {
+      id: 72,
+      section: "mcq",
+      topic: "Prestazioni e Pipeline",
+      type: "mcq",
+      question: "Che cosa è l'IPC?",
+      options: [
+        "Instructions Per Clock: il numero medio di istruzioni completate per ciclo di clock, pari a 1/CPI",
+        "Interrupt Priority Controller: il gestore delle interruzioni",
+        "Il tempo di ciclo del clock espresso in picosecondi",
+        "Il rapporto tra miss rate L1 e miss rate L2"
+      ],
+      correctIndex: 0,
+      explanation: "IPC = 1/CPI; nei processori superscalari l'obiettivo è superare IPC = 1 eseguendo più istruzioni per ciclo."
+    },
+    {
+      id: 73,
+      section: "mcq",
+      topic: "Prestazioni",
+      type: "mcq",
+      question: "Il throughput di una CPU è maggiore del reciproco del tempo di risposta quando:",
+      options: [
+        "il sistema riesce a sovrapporre nel tempo l'esecuzione anche parziale di più operazioni (es. pipeline o multicore)",
+        "la frequenza di clock è inferiore a 1 GHz",
+        "il CPI medio è maggiore di 10",
+        "non esiste alcuna cache L1"
+      ],
+      correctIndex: 0,
+      explanation: "In un sistema puramente sequenziale throughput = 1/T_risposta; sovrapponendo le operazioni (pipelining/parallelismo) il throughput cresce oltre 1/T_risposta."
+    },
+    {
+      id: 74,
+      section: "mcq",
+      topic: "Pipeline e Alee",
+      type: "mcq",
+      question: "Nelle pipeline, avere un register file a doppia porta è necessario principalmente per:",
+      options: [
+        "evitare alee strutturali (permettendo lettura e scrittura/letture simultanee nello stesso ciclo)",
+        "eliminare le alee di controllo causate dai salti",
+        "raddoppiare la capacità della memoria centrale",
+        "evitare i page fault nella memoria virtuale"
+      ],
+      correctIndex: 0,
+      explanation: "Permette di leggere gli operandi nello stadio ID mentre un'istruzione precedente scrive il risultato nello stadio WB senza conflitti strutturali."
+    },
+    {
+      id: 75,
+      section: "mcq",
+      topic: "Pipeline e Alee",
+      type: "mcq",
+      question: "Qual è la differenza tra il Branch Prediction Buffer (BPB) e il Branch Target Buffer (BTB)?",
+      options: [
+        "Il primo suggerisce solo la predizione (preso/non preso), il secondo memorizza sia la predizione sia l'indirizzo di destinazione del salto",
+        "Il BTB serve solo per i salti incondizionati, il BPB solo per le load",
+        "Il BPB è una cache dati, il BTB è una cache istruzioni",
+        "Sono due nomi diversi dello stesso circuito"
+      ],
+      correctIndex: 0,
+      explanation: "Il BTB fornisce già nello stadio IF l'indirizzo target del salto, evitando di dover aspettare il calcolo dell'indirizzo in ID/EX."
+    },
+    {
+      id: 76,
+      section: "mcq",
+      topic: "Memorie e Cache",
+      type: "mcq",
+      question: "Per ridurre i miss di tipo conflict (conflitto) in una cache, quale intervento è più diretto?",
+      options: [
+        "Aumentare l'associatività (es. da direct-mapped a 2-way o 4-way)",
+        "Ridurre la dimensione della RAM",
+        "Passare da SRAM a DRAM per la cache L1",
+        "Eliminare il TLB"
+      ],
+      correctIndex: 0,
+      explanation: "I conflict miss avvengono quando più blocchi competono per lo stesso set: aumentare il numero di vie riduce drasticamente questi conflitti."
+    },
+    {
+      id: 77,
+      section: "mcq",
+      topic: "Memoria Virtuale",
+      type: "mcq",
+      question: "Nella memoria virtuale, a cosa serve il TLB (Translation Lookaside Buffer)?",
+      options: [
+        "A velocizzare l'accesso in memoria fungendo da cache per le traduzioni recenti da indirizzo virtuale (VPN) a fisico (PPN)",
+        "A sostituire la memoria di massa (disco) durante i page fault",
+        "A gestire l'arbitraggio del bus durante il DMA",
+        "A correggere gli errori di bit tramite codice di Hamming"
+      ],
+      correctIndex: 0,
+      explanation: "Senza TLB ogni accesso in memoria richiederebbe uno o più accessi extra in RAM per consultare la Page Table."
+    },
+    {
+      id: 78,
+      section: "mcq",
+      topic: "Cache (Calcolo)",
+      type: "mcq",
+      question: "Sia data una cache di capacità 128 KiB, 4-way set-associative, con blocchi di 16 Byte, in uno spazio di indirizzamento di 16 GiB. Quanti sono rispettivamente i bit di tag, index e offset?",
+      options: [
+        "19, 11, 4",
+        "17, 11, 4",
+        "16, 12, 4",
+        "20, 10, 4"
+      ],
+      correctIndex: 0,
+      explanation: "Spazio 16 GiB = 2^34 → 34 bit. Blocco 16 B → 4 bit di offset. Linee = 128 KiB / 16 B = 2^13; con 4 vie → 2^11 set → 11 bit di index. Tag = 34 − 11 − 4 = 19 bit."
+    },
+    {
+      id: 79,
+      section: "mcq",
+      topic: "I/O e Bus",
+      type: "mcq",
+      question: "Che cosa indica il segnale M/IO# in un processore con I/O isolato (es. Intel x86)?",
+      options: [
+        "Indica se la CPU sta accedendo allo spazio di indirizzamento di memoria o allo spazio di I/O",
+        "Indica se la cache è in modalità write-through o write-back",
+        "Abilita il refresh periodico della DRAM",
+        "Seleziona tra modalità utente e modalità supervisore"
+      ],
+      correctIndex: 0,
+      explanation: "Con bus condiviso, M/IO# (combinato con RD#/WR#) permette al bus controller di distinguere letture/scritture in memoria da quelle su porte I/O."
+    },
+    {
+      id: 80,
+      section: "mcq",
+      topic: "I/O e DMA",
+      type: "mcq",
+      question: "Cosa vuol dire che il DMAC (DMA Controller) lavora in modalità «flow-through»?",
+      options: [
+        "Che i dati trasferiti da I/O a memoria (o viceversa) passano per il DMAC ma non per la CPU",
+        "Che ogni byte passa prima nei registri della CPU e poi in RAM",
+        "Che il trasferimento avviene solo tramite polling software",
+        "Che il DMAC scrive direttamente dentro la cache L1 della CPU"
+      ],
+      correctIndex: 0,
+      explanation: "In flow-through il DMAC legge dal dispositivo nel proprio buffer interno e scrive in RAM (o viceversa) bypassando la CPU."
+    },
+    {
+      id: 81,
+      section: "mcq",
+      topic: "Dischi Magnetici (HDD)",
+      type: "mcq",
+      question: "In un disco fisso magnetico, che cos'è il tempo di latenza (rotazionale)?",
+      options: [
+        "Il tempo necessario affinché il settore cercato ruoti sotto la testina all'interno della traccia (in media mezzo giro)",
+        "Il tempo meccanico per spostare il braccio della testina sulla traccia desiderata",
+        "Il tempo per leggere serialmente i bit del settore",
+        "Il tempo di trasferimento sul bus PCIe"
+      ],
+      correctIndex: 0,
+      explanation: "Seek = spostamento radiale sulla traccia; Latenza = attesa rotazionale (mezzo giro medio); Tempo di dato = lettura seriale dei byte."
+    },
+    {
+      id: 82,
+      section: "mcq",
+      topic: "Dischi SSD",
+      type: "mcq",
+      question: "Qual è l'organizzazione logica gerarchica delle celle di memoria nei dischi SSD (dal più piccolo al più grande)?",
+      options: [
+        "Bitlines (celle), Pagine, Blocchi, Piani",
+        "Settori, Tracce, Cilindri, Piatti",
+        "Piani, Blocchi, Pagine, Bitlines",
+        "Byte, Parole, Linee di cache, Frame"
+      ],
+      correctIndex: 0,
+      explanation: "Negli SSD flash NAND le celle/bitline formano pagine (unità di lettura/scrittura), raggruppate in blocchi (unità di cancellazione) e piani."
+    },
+    {
+      id: 83,
+      section: "mcq",
+      topic: "Dischi SSD",
+      type: "mcq",
+      question: "In un disco SSD, qual è l'unità atomica minima modificabile in scrittura (ovvero cancellabile prima di riscrivere)?",
+      options: [
+        "Il blocco",
+        "Il singolo byte",
+        "Il singolo settore da 512 byte",
+        "L'intero chip"
+      ],
+      correctIndex: 0,
+      explanation: "Si può scrivere solo in pagine già cancellate, e la cancellazione in flash NAND avviene sempre per interi blocchi."
+    },
+    {
+      id: 84,
+      section: "mcq",
+      topic: "Parallelismo e ILP",
+      type: "mcq",
+      question: "Le CPU con un'architettura in cui, durante l'esecuzione, l'hardware definisce dinamicamente quali operazioni possono essere eseguite da più unità in parallelo sono:",
+      options: [
+        "le CPU con architettura superscalare",
+        "le CPU VLIW a emissione puramente statica",
+        "le CPU monociclo senza pipeline",
+        "esclusivamente le memorie DRAM"
+      ],
+      correctIndex: 0,
+      explanation: "Nelle architetture superscalari lo scheduling multiplo è deciso dinamicamente dall'hardware (mentre nelle VLIW è deciso staticamente dal compilatore)."
+    },
+    {
+      id: 85,
+      section: "mcq",
+      topic: "Coerenza Cache e MESI",
+      type: "mcq",
+      question: "Una CPU multicore impiega lo snooping e il protocollo MESI per la gestione delle cache. Se sulla cache del CORE A una linea si trova nello stato MODIFIED, cosa significa?",
+      options: [
+        "La linea è stata modificata dal CORE A ed è di suo esclusivo possesso (altri core possono avere il dato solo nello stato Invalid)",
+        "La linea è condivisa in sola lettura tra tutti i core ed è uguale alla RAM",
+        "La linea è pulita (uguale alla RAM) e presente solo nel CORE A",
+        "La linea non è valida e deve essere riletta dalla memoria"
+      ],
+      correctIndex: 0,
+      explanation: "In MESI lo stato Modified (M) indica copia unica, valida solo in quella cache e modificata (dirty) rispetto alla memoria centrale."
     }
   ]
 };

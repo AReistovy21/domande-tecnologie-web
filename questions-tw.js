@@ -1,4 +1,11 @@
-window.QUIZ_QUESTIONS = [
+window.QUIZ_BANKS = window.QUIZ_BANKS || {};
+window.QUIZ_BANKS.tw = {
+  id: "tw",
+  shortName: "Tecnologie Web",
+  eyebrow: "Tecnologie Web",
+  title: "Raccolta Domande d'Esame",
+  storageKey: "tw_quiz_state_v1",
+  questions: [
   // =========================================================================
   // PARTE 1: DOMANDE APERTE (1–22)
   // =========================================================================
@@ -1256,4 +1263,5 @@ window.QUIZ_QUESTIONS = [
     ],
     explanation: "Sequenza corretta: Setup dell’ambiente → Creazione del database → Sviluppo della logica di business → Costruzione del Frontend → Test e Debugging. Non pertinenti: Installazione di un sistema operativo e Configurazione della rete."
   }
-];
+  ]
+};

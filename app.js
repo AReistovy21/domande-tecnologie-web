@@ -1,7 +1,25 @@
 (() => {
-  const STORAGE_KEY = "tw_quiz_state_v1";
-  const QUESTIONS = window.QUIZ_QUESTIONS || [];
-  const QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
+  const ACTIVE_SUBJECT_KEY = "exam_quiz_active_subject_v1";
+  const BANKS = window.QUIZ_BANKS || {};
+  const SUBJECT_IDS = Object.keys(BANKS);
+
+  function resolveInitialSubject() {
+    const hashId = (window.location.hash || "").replace(/^#/, "").trim();
+    if (hashId && BANKS[hashId]) return hashId;
+    try {
+      const saved = localStorage.getItem(ACTIVE_SUBJECT_KEY);
+      if (saved && BANKS[saved]) return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    return BANKS.tw ? "tw" : SUBJECT_IDS[0];
+  }
+
+  let activeSubjectId = resolveInitialSubject();
+  let currentBank = BANKS[activeSubjectId];
+  let STORAGE_KEY = currentBank.storageKey;
+  let QUESTIONS = currentBank.questions || [];
+  let QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 
   // --- Persistence ---
   function defaultPersistedState() {
@@ -160,6 +178,9 @@
   }
 
   // --- DOM Refs ---
+  const elHeaderEyebrow = document.getElementById("header-eyebrow");
+  const elHeaderTitle = document.getElementById("header-title");
+  const subjectButtons = Array.from(document.querySelectorAll(".subject-btn"));
   const elTotalAttempts = document.getElementById("stat-total-attempts");
   const elAccuracy = document.getElementById("stat-accuracy");
   const elTotalErrors = document.getElementById("stat-total-errors");
@@ -194,12 +215,70 @@
     history: document.getElementById("panel-history")
   };
 
-  // --- Mode Counts ---
+  // --- Mode Counts & Subject Switching ---
+  function initSubjectCounts() {
+    for (const id of SUBJECT_IDS) {
+      const el = document.getElementById(`subj-count-${id}`);
+      if (el && BANKS[id]) {
+        el.textContent = String((BANKS[id].questions || []).length);
+      }
+    }
+  }
+
   function initModeCounts() {
-    elCountAll.textContent = String(QUESTIONS.length);
-    elCountMcq.textContent = String(QUESTIONS.filter((q) => q.section === "mcq").length);
-    elCountOpen.textContent = String(QUESTIONS.filter((q) => q.section === "open").length);
-    elCountInteractive.textContent = String(QUESTIONS.filter((q) => q.section === "interactive").length);
+    const nAll = QUESTIONS.length;
+    const nMcq = QUESTIONS.filter((q) => q.section === "mcq").length;
+    const nOpen = QUESTIONS.filter((q) => q.section === "open").length;
+    const nInteractive = QUESTIONS.filter((q) => q.section === "interactive").length;
+
+    elCountAll.textContent = String(nAll);
+    elCountMcq.textContent = String(nMcq);
+    elCountOpen.textContent = String(nOpen);
+    elCountInteractive.textContent = String(nInteractive);
+
+    const btnMcq = document.getElementById("mode-mcq");
+    const btnOpen = document.getElementById("mode-open");
+    const btnInteractive = document.getElementById("mode-interactive");
+    if (btnMcq) btnMcq.hidden = nMcq === 0;
+    if (btnOpen) btnOpen.hidden = nOpen === 0;
+    if (btnInteractive) btnInteractive.hidden = nInteractive === 0;
+  }
+
+  function switchSubject(subjectId) {
+    if (!BANKS[subjectId]) return;
+    activeSubjectId = subjectId;
+    currentBank = BANKS[subjectId];
+    STORAGE_KEY = currentBank.storageKey;
+    QUESTIONS = currentBank.questions || [];
+    QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
+    persisted = loadState();
+
+    try {
+      localStorage.setItem(ACTIVE_SUBJECT_KEY, subjectId);
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (window.location.hash !== `#${subjectId}`) {
+      history.replaceState(null, "", `#${subjectId}`);
+    }
+
+    elHeaderEyebrow.textContent = currentBank.eyebrow;
+    elHeaderTitle.textContent = currentBank.title;
+    document.title = `Quiz Esame — ${currentBank.eyebrow}`;
+
+    subjectButtons.forEach((btn) => {
+      const isTarget = btn.getAttribute("data-subject") === subjectId;
+      btn.classList.toggle("is-active", isTarget);
+      btn.setAttribute("aria-pressed", String(isTarget));
+    });
+
+    elResetConfirmBar.hidden = true;
+    initModeCounts();
+    updateGlobalStats();
+    startSession("all");
+    if (activeTab === "most-wrong") renderMostWrong();
+    if (activeTab === "history") renderHistory();
   }
 
   // --- Deck Management ---
@@ -1043,6 +1122,15 @@
   });
 
   // --- Controls ---
+  subjectButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-subject");
+      if (target && target !== activeSubjectId) {
+        switchSubject(target);
+      }
+    });
+  });
+
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!btn.disabled) startSession(btn.getAttribute("data-mode"));
@@ -1111,7 +1199,6 @@
   });
 
   // --- Init ---
-  initModeCounts();
-  updateGlobalStats();
-  startSession("all");
+  initSubjectCounts();
+  switchSubject(activeSubjectId);
 })();

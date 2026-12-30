@@ -3,15 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiz Esame — Tecnologie Web</title>
+  <title>Quiz Esami — Tecnologie Web · Ing. del Software · Arch. Elaboratori</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
+    <nav class="subject-bar" aria-label="Selezione materia">
+      <button type="button" class="subject-btn is-active" data-subject="tw" aria-pressed="true">
+        Tecnologie Web <span class="subject-count" id="subj-count-tw">88</span>
+      </button>
+      <button type="button" class="subject-btn" data-subject="is" aria-pressed="false">
+        Ing. del Software <span class="subject-count" id="subj-count-is">52</span>
+      </button>
+      <button type="button" class="subject-btn" data-subject="ae" aria-pressed="false">
+        Arch. degli Elaboratori <span class="subject-count" id="subj-count-ae">51</span>
+      </button>
+    </nav>
+
     <header class="top-header">
       <div class="brand">
-        <p class="eyebrow">Tecnologie Web</p>
-        <h1>Raccolta Domande d'Esame</h1>
+        <p class="eyebrow" id="header-eyebrow">Tecnologie Web</p>
+        <h1 id="header-title">Raccolta Domande d'Esame</h1>
       </div>
       <div class="global-stats" aria-label="Statistiche complessive">
         <div class="stat-pill">
@@ -175,7 +187,9 @@
     </main>
   </div>
 
-  <script src="questions.js"></script>
+  <script src="questions-tw.js"></script>
+  <script src="questions-is.js"></script>
+  <script src="questions-ae.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
